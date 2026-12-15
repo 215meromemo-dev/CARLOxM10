@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شطرنج أونلاين 1v1 | العب مع أصحابك</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <span class="logo-icon">♞</span>
+      <div>
+        <h1>شطرنج أونلاين 1v1</h1>
+        <small>تحدَّ أصحابك مباشرة من المتصفح</small>
+      </div>
+    </div>
+    <div class="mode-tabs" role="tablist">
+      <button class="mode-btn active" data-mode="online">🌐 أونلاين مع صديق</button>
+      <button class="mode-btn" data-mode="ai">🤖 ضد الكمبيوتر</button>
+      <button class="mode-btn" data-mode="local">👥 على نفس الجهاز</button>
+    </div>
+  </header>
+
+  <main class="game-layout">
+    <section class="panel control-panel">
+      <div id="onlineBox" class="online-box">
+        <h2>غرفة اللعب المباشر (1v1)</h2>
+        <p class="hint">أنشئ غرفة وأرسل الكود لصديقك، أو أدخل كود صديقك للانضمام فوراً.</p>
+
+        <div class="room-actions">
+          <button id="createRoomBtn" class="btn primary">إنشاء غرفة جديدة</button>
+          <div id="myRoomArea" class="my-room hidden">
+            <span>كود غرفتك:</span>
+            <strong id="myRoomCode">...</strong>
+            <button id="copyRoomBtn" class="btn small">نسخ الكود 📋</button>
+          </div>
+        </div>
+
+        <div class="join-row">
+          <input type="text" id="joinRoomInput" placeholder="اكتب كود غرفة صديقك هنا..." />
+          <button id="joinRoomBtn" class="btn secondary">انضمام</button>
+        </div>
+
+        <div id="connectionStatus" class="status-pill">جاهز لإنشاء أو دخول غرفة</div>
+      </div>
+
+      <div id="aiBox" class="mode-info hidden">
+        <h2>اللعب ضد الكمبيوتر</h2>
+        <p class="hint">أنت تلعب بالقطع البيضاء. اضغط على أي قطعة لرؤية جميع المربعات المتاحة للحركة.</p>
+      </div>
+
+      <div id="localBox" class="mode-info hidden">
+        <h2>لاعبان على نفس الجهاز</h2>
+        <p class="hint">تناوب الأدوار بين الأبيض والأسود على نفس الشاشة.</p>
+      </div>
+
+      <div class="match-info">
+        <div class="turn-card">
+          <span>الدور الحالي:</span>
+          <strong id="turnIndicator">الأبيض ♔</strong>
+        </div>
+        <div class="role-card">
+          <span>لونك:</span>
+          <strong id="playerColorLabel">الأبيض</strong>
+        </div>
+      </div>
+
+      <div id="gameAlert" class="game-alert hidden"></div>
+
+      <div class="captured-box">
+        <div>
+          <span class="cap-label">قطع أكلها الأبيض:</span>
+          <div id="capturedByWhite" class="cap-list">—</div>
+        </div>
+        <div>
+          <span class="cap-label">قطع أكلها الأسود:</span>
+          <div id="capturedByBlack" class="cap-list">—</div>
+        </div>
+      </div>
+
+      <div class="board-actions">
+        <button id="newGameBtn" class="btn primary">مباراة جديدة ↻</button>
+        <button id="flipBoardBtn" class="btn ghost">قلب الرقعة ⇅</button>
+      </div>
+    </section>
+
+    <section class="board-section">
+      <div class="board-wrapper">
+        <div id="chessBoard" class="chess-board" aria-label="رقعة الشطرنج"></div>
+      </div>
+      <p class="board-tip">💡 اضغط على أي قطعة لإظهار المربعات المتاحة لها بنقاط خضراء.</p>
+    </section>
+
+    <section class="panel history-panel">
+      <h2>سجل النقلات</h2>
+      <ol id="moveHistory" class="move-history"></ol>
+    </section>
+  </main>
+
+  <div id="promotionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>ترقية العسكري! 👑</h3>
+      <p>وصل عسكريّك إلى نهاية الرقعة، اختر القطعة التي تريد تحويله إليها:</p>
+      <div class="promo-choices">
+        <button type="button" class="promo-btn" data-piece="q">
+          <span class="promo-symbol" id="promoQ">♕</span>
+          <span>وزير</span>
+        </button>
+        <button type="button" class="promo-btn" data-piece="r">
+          <span class="promo-symbol" id="promoR">♖</span>
+          <span>رخ (قلعة)</span>
+        </button>
+        <button type="button" class="promo-btn" data-piece="b">
+          <span class="promo-symbol" id="promoB">♗</span>
+          <span>فيل</span>
+        </button>
+        <button type="button" class="promo-btn" data-piece="n">
+          <span class="promo-symbol" id="promoN">♘</span>
+          <span>حصان</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
